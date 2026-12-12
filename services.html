@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Services — Clairval Nettoyage</title>
+  <meta name="description" content="Bureaux, parties communes, vitres, fin de chantier, fin de bail et désinfection.">
+  <!-- Restaure le thème choisi avant l'affichage pour éviter un changement visible après le chargement. -->
+  <script>
+    /* Applique le thème avant l'affichage pour éviter le flash */
+    try {
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-bs-theme', t);
+    } catch (e) { }
+  </script>
+  <!-- Charge les polices, Bootstrap, puis les styles personnalisés du site. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/custom.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+  <!-- Accès direct au contenu pour les personnes qui naviguent au clavier. -->
+  <a class="visually-hidden-focusable position-absolute p-2 bg-body" href="#contenu">Aller au contenu</a>
+  <header>
+    <!-- Barre de navigation commune aux pages avec menu repliable sur mobile. -->
+    <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Clairval</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link active fw-semibold" aria-current="page"
+                href="services.html">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
+            <!-- Contrôle du thème clair/sombre géré par le script commun du site. -->
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activer le mode sombre"
+              aria-pressed="false">
+              <span class="theme-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path
+                    d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+                  </path>
+                </svg>
+              </span>
+              <span class="theme-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M20.5 14.5A8 8 0 0 1 9.5 3.5 8 8 0 1 0 20.5 14.5Z"></path>
+                </svg>
+              </span>
+              <span class="theme-toggle-thumb"></span>
+            </button>
+            <a class="btn btn-lemon" href="contact.html">Devis gratuit</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="contenu" tabindex="-1" class="flex-grow-1">
+    <!-- Présente les services sous forme de cartes adaptées aux différentes tailles d'écran. -->
+    <section class="py-5">
+      <div class="container">
+        <h1 class="mb-3">Nos services</h1>
+        <p class="lead mb-5">Chaque contrat est chiffré après une visite. Choisissez un service pour voir le détail et
+          la fréquence habituelle.</p>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+          <div class="col">
+            <article class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5">Bureaux et commerces</h2>
+                <p class="card-text">Sols, sanitaires, cuisines, poubelles et postes de travail.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-3">
+                <!-- Les attributs data-* fournissent à la modale le contenu propre à ce service. -->
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#serviceModal" data-valeur="bureaux" data-titre="Bureaux et commerces"
+                  data-detail="Nettoyage complet des espaces de travail : aspiration et lavage des sols, désinfection des points de contact, sanitaires, cuisine et vidage des poubelles."
+                  data-frequence="1 à 5 passages par semaine, hors horaires d'ouverture.">
+                  Détails<span class="visually-hidden"> : Bureaux et commerces</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5">Parties communes d'immeuble</h2>
+                <p class="card-text">Halls, escaliers, ascenseurs et locaux poubelles.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-3">
+                <!-- Le même modèle de bouton ouvre la modale avec les détails de cette prestation. -->
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#serviceModal" data-valeur="communes" data-titre="Parties communes d'immeuble"
+                  data-detail="Entretien régulier des parties communes avec un carnet de passage affiché dans le hall pour que les résidents suivent les interventions."
+                  data-frequence="2 à 3 passages par semaine.">
+                  Détails<span class="visually-hidden"> : Parties communes d'immeuble</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5">Vitres et façades</h2>
+                <p class="card-text">Vitrines, baies vitrées et façades accessibles.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-3">
+                <!-- Les détails sont transmis à la modale sans dupliquer sa structure HTML. -->
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#serviceModal" data-valeur="vitres" data-titre="Vitres et façades"
+                  data-detail="Lavage des vitres intérieures et extérieures avec matériel adapté à la hauteur. Intervention possible en dehors de la saison des pluies pour un meilleur résultat."
+                  data-frequence="Mensuel, trimestriel ou ponctuel.">
+                  Détails<span class="visually-hidden"> : Vitres et façades</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5">Remise en état après travaux</h2>
+                <p class="card-text">Poussière, traces de peinture, films de protection.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-3">
+                <!-- La modale réutilisable reçoit ici les informations sur le nettoyage après travaux. -->
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#serviceModal" data-valeur="travaux" data-titre="Remise en état après travaux"
+                  data-detail="Dépoussiérage complet, retrait des films et des traces, lavage des sols et des vitres pour rendre les lieux utilisables le jour même."
+                  data-frequence="Intervention unique, en 1 à 2 jours.">
+                  Détails<span class="visually-hidden"> : Remise en état après travaux</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5">Nettoyage de fin de bail</h2>
+                <p class="card-text">Logements et locaux professionnels avant restitution.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-3">
+                <!-- La valeur du service est aussi utilisée pour présélectionner le formulaire de contact. -->
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#serviceModal" data-valeur="fin-de-bail" data-titre="Nettoyage de fin de bail"
+                  data-detail="Nettoyage complet pour restituer les lieux dans l'état attendu : placards, sanitaires, cuisine, sols et vitres, avec liste de contrôle remise à la fin."
+                  data-frequence="Intervention unique, sur rendez-vous.">
+                  Détails<span class="visually-hidden"> : Nettoyage de fin de bail</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100">
+              <div class="card-body">
+                <h2 class="card-title h5">Désinfection ponctuelle</h2>
+                <p class="card-text">Après un sinistre, une épidémie ou un événement.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-3">
+                <!-- Dernière carte : les attributs servent au texte et au lien de la modale. -->
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#serviceModal" data-valeur="desinfection" data-titre="Désinfection ponctuelle"
+                  data-detail="Désinfection des surfaces et des points de contact avec produits virucides et bactéricides, utilisables en milieu professionnel."
+                  data-frequence="Intervention unique, sous 72 h.">
+                  Détails<span class="visually-hidden"> : Désinfection ponctuelle</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Pied de page commun avec navigation secondaire et coordonnées. -->
+  <footer class="site-footer py-5 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <p class="h5 mb-2">Clairval Nettoyage</p>
+          <p class="text-muted-on-ink mb-0">Entreprise de nettoyage de locaux professionnels et de parties communes
+            d'immeuble.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="h6">Pages</p>
+          <ul class="list-unstyled mb-0">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <p class="h6">Contact</p>
+          <address class="text-muted-on-ink mb-0">
+            Boulevard Unité, [Porto-Novo]<br>
+            Tél. [0143647948]<br>
+            hergie558@gmail.com
+          </address>
+        </div>
+      </div>
+      <hr class="border-light opacity-25 my-4">
+      <p class="text-muted-on-ink small mb-0">© <span id="annee">2026</span> Clairval Nettoyage </p>
+    </div>
+  </footer>
+  <!-- Une seule modale est réutilisée pour afficher le détail de chaque carte de service. -->
+  <div class="modal fade" id="serviceModal" tabindex="-1" aria-labelledby="serviceModalLabel"
+    aria-describedby="serviceModalDetail" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="serviceModalLabel">Service</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <p id="serviceModalDetail"></p>
+          <p class="mb-0"><strong>Fréquence :</strong> <span id="serviceModalFrequence"></span></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Fermer</button>
+          <a id="serviceModalLien" class="btn btn-lemon" href="contact.html">Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap fournit les interactions de la modale ; main.js y injecte les détails choisis. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

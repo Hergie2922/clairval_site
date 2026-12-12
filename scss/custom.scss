@@ -1,0 +1,166 @@
+/* Couleurs de la marque, polices et valeurs Bootstrap adaptées à Clairval. */
+:root {
+  --cl-ink: #12303a;
+  --cl-water: #0a6a85;
+  --cl-lemon: #f4c734;
+  --cl-mist: #eef6f6;
+  --cl-grime: #c9bfa9;
+  --font-title: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+
+  --bs-primary: #0a6a85;
+  --bs-primary-rgb: 10, 106, 133;
+  --bs-link-color: #0a6a85;
+  --bs-link-color-rgb: 10, 106, 133;
+  --bs-link-hover-color: #085670;
+  --bs-link-hover-color-rgb: 8, 86, 112;
+  --bs-body-color: #12303a;
+  --bs-body-color-rgb: 18, 48, 58;
+  --bs-body-font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-border-radius: .5rem;
+}
+
+[data-bs-theme="dark"] {
+  /* Remplace les couleurs de fond, de texte et de liens en mode sombre. */
+  --cl-mist: #13282f;
+  --bs-primary: #5cc3de;
+  --bs-primary-rgb: 92, 195, 222;
+  --bs-link-color: #7fd3e8;
+  --bs-link-color-rgb: 127, 211, 232;
+  --bs-link-hover-color: #a6e1f0;
+  --bs-link-hover-color-rgb: 166, 225, 240;
+  --bs-body-bg: #0e1f25;
+  --bs-body-bg-rgb: 14, 31, 37;
+  --bs-body-color: #e3eef0;
+  --bs-body-color-rgb: 227, 238, 240;
+  --bs-tertiary-bg: #16303a;
+  --bs-tertiary-bg-rgb: 22, 48, 58;
+}
+
+/* Hiérarchie typographique commune aux titres, au texte et à la marque dans la navigation. */
+h1, h2, h3, h4, .navbar-brand { font-family: var(--font-title); letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.1; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; }
+p, li { max-width: 68ch; }
+.navbar-brand { font-weight: 700; font-size: 1.4rem; }
+
+:focus-visible { outline: 3px solid var(--bs-primary); outline-offset: 2px; }
+
+/* Interrupteur personnalisé du thème clair/sombre et position de son curseur. */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 4.5rem;
+  height: 2.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #0a6a85;
+  border-radius: 999px;
+  background: #e8f3f4;
+  color: #0a6a85;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.theme-toggle-icon {
+  z-index: 1;
+  display: grid;
+  width: 50%;
+  height: 100%;
+  place-items: center;
+}
+.theme-toggle-icon svg { width: 1.15rem; height: 1.15rem; }
+.theme-toggle-thumb {
+  position: absolute;
+  inset: .25rem auto .25rem .25rem;
+  width: 1.75rem;
+  border-radius: 50%;
+  background: #f4c734;
+  box-shadow: 0 1px 3px rgba(18, 48, 58, .25);
+  transition: transform .2s ease, background-color .2s ease;
+}
+[data-bs-theme="dark"] .theme-toggle {
+  border-color: #5cc3de;
+  background: #16303a;
+  color: #7fd3e8;
+}
+[data-bs-theme="dark"] .theme-toggle-thumb {
+  transform: translateX(2.25rem);
+  background: #5cc3de;
+}
+
+/* Harmonise les boutons Bootstrap avec les couleurs de la marque, y compris au survol. */
+.btn-primary {
+  --bs-btn-color: #fff; --bs-btn-bg: #0a6a85; --bs-btn-border-color: #0a6a85;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #085670; --bs-btn-hover-border-color: #085670;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #064559; --bs-btn-active-border-color: #064559;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0a6a85; --bs-btn-border-color: #0a6a85;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #0a6a85; --bs-btn-hover-border-color: #0a6a85;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #085670; --bs-btn-active-border-color: #085670;
+}
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-color: #0e1f25; --bs-btn-bg: #5cc3de; --bs-btn-border-color: #5cc3de;
+  --bs-btn-hover-color: #0e1f25; --bs-btn-hover-bg: #7fd3e8; --bs-btn-hover-border-color: #7fd3e8;
+  --bs-btn-active-color: #0e1f25; --bs-btn-active-bg: #a6e1f0; --bs-btn-active-border-color: #a6e1f0;
+}
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #7fd3e8; --bs-btn-border-color: #5cc3de;
+  --bs-btn-hover-color: #0e1f25; --bs-btn-hover-bg: #5cc3de; --bs-btn-hover-border-color: #5cc3de;
+  --bs-btn-active-color: #0e1f25; --bs-btn-active-bg: #7fd3e8; --bs-btn-active-border-color: #7fd3e8;
+}
+.btn-lemon {
+  --bs-btn-color: #12303a; --bs-btn-bg: #f4c734; --bs-btn-border-color: #f4c734;
+  --bs-btn-hover-color: #12303a; --bs-btn-hover-bg: #e5b514; --bs-btn-hover-border-color: #e5b514;
+  --bs-btn-active-color: #12303a; --bs-btn-active-bg: #d6a70f; --bs-btn-active-border-color: #d6a70f;
+  font-weight: 600;
+}
+.btn-ink {
+  --bs-btn-color: #fff; --bs-btn-bg: #12303a; --bs-btn-border-color: #12303a;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #0a1d24; --bs-btn-hover-border-color: #0a1d24;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: #000; --bs-btn-active-border-color: #000;
+  font-weight: 600;
+}
+
+/* Illustration avant/après de la page d'accueil, composée de calques superposés. */
+.swipe { position: relative; min-height: 220px; border-radius: var(--bs-border-radius); overflow: hidden; }
+.swipe-dirty, .swipe-clean, .swipe-line { position: absolute; inset: 0; }
+.swipe-dirty { background-color: #cdbfa5; }
+.swipe-dirty svg { display: block; width: 100%; height: 100%; }
+.swipe-clean svg { display: none; }
+.swipe-clean {
+  background:
+    linear-gradient(115deg, transparent 52%, rgba(255, 255, 255, .9) 59% 69%, transparent 74% 80%, rgba(255, 255, 255, .72) 84% 88%, transparent 93%),
+    #d9e9ec;
+  clip-path: polygon(39.5% 0, 100% 0, 100% 100%, 24% 100%);
+}
+.swipe-line {
+  background: #f4c735;
+  clip-path: polygon(33.5% 0, 39.5% 0, 24% 100%, 16.8% 100%);
+}
+.swipe-label {
+  position: absolute;
+  top: .75rem;
+  z-index: 2;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #12303a;
+}
+.swipe-label.avant { left: 1.1rem; }
+.swipe-label.apres { right: 1.1rem; }
+@media (min-width: 992px) { .swipe { min-height: 278px; } }
+
+/* Classes utilitaires des bandes de couleur et des cartes utilisées dans les pages. */
+.section-mist { background: var(--cl-mist); }
+.band-ink { background: var(--cl-ink); color: #fff; }
+.band-ink .carousel-item p { max-width: 60ch; margin-inline: auto; }
+.band-lemon { background: var(--cl-lemon); color: #12303a; }
+.band-lemon h2 { color: #12303a; }
+.card-title { font-family: var(--font-title); font-weight: 700; }
+.values { border-left: 4px solid var(--cl-lemon); padding-left: 1rem; }
+
+/* Contraste du pied de page et des liens sur son fond sombre. */
+.site-footer { background: var(--cl-ink); color: #fff; }
+.site-footer a { color: #fff; }
+.site-footer .text-muted-on-ink { color: rgba(255, 255, 255, .8); }
